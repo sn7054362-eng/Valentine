@@ -1,0 +1,155 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Saloni ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+  }
+
+  .container {
+    text-align: center;
+    padding: 20px;
+  }
+
+  .envelope {
+    width: 180px;
+    cursor: pointer;
+    transition: transform 0.6s ease;
+  }
+
+  .envelope.opened {
+    transform: scale(0);
+  }
+
+  .content {
+    display: none;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  .teddy {
+    width: 200px;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    color: #b30059;
+    font-size: 26px;
+    margin: 10px 0;
+  }
+
+  p {
+    color: #6b0033;
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .buttons {
+    margin-top: 15px;
+  }
+
+  button {
+    font-size: 18px;
+    padding: 10px 22px;
+    margin: 8px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+  }
+
+  .yes {
+    background-color: #ff4d88;
+    color: white;
+  }
+
+  .no {
+    background-color: #ccc;
+  }
+
+  .response {
+    margin-top: 15px;
+    font-size: 20px;
+    color: #b30059;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- CLOSED LETTER -->
+  <img
+    src="https://i.imgur.com/2yaf2wb.png"
+    class="envelope"
+    id="envelope"
+    alt="Love Letter"
+  />
+
+  <!-- MUSIC -->
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2023/02/14/audio_8c8f47c1f7.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- OPENED CONTENT -->
+  <div class="content" id="content">
+    <img
+      src="https://i.imgur.com/6RLxF0K.png"
+      class="teddy"
+      alt="Teddy with Heart"
+    />
+    <h1>Saloni ❤️</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="yesClick()">YES 💖</button>
+      <button class="no" onclick="noClick()">NO 🙈</button>
+    </div>
+
+    <div class="response" id="response"></div>
+    <p style="margin-top:10px;">— Nishchay</p>
+  </div>
+
+</div>
+
+<script>
+  const envelope = document.getElementById("envelope");
+  const content = document.getElementById("content");
+  const music = document.getElementById("music");
+  const response = document.getElementById("response");
+
+  envelope.addEventListener("click", () => {
+    envelope.classList.add("opened");
+    music.play();
+    setTimeout(() => {
+      envelope.style.display = "none";
+      content.style.display = "block";
+    }, 600);
+  });
+
+  function yesClick() {
+    response.innerHTML = "Yayyy! 💕 You just made me the happiest!";
+  }
+
+  function noClick() {
+    response.innerHTML = "That’s okay… I’ll still keep smiling for you 🤍";
+  }
+</script>
+
+</body>
+</html>
